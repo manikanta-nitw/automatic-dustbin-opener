@@ -1,29 +1,21 @@
-AUTOMATIC DUSTBIN OPENER USING ARDUINO
-PROJECT REPORT
+![Touchless lid · Arduino Uno · HC-SR04 · SG90](./docs/portfolio-cover.svg)
 
-INTRODUCTION:
+# Arduino touchless bin lid
 
-Maintaining hygiene is an important aspect of modern life, especially in public places such as hospitals, schools, offices, and homes. Touching dustbin lids with hands can spread germs and cause health problems. To overcome this issue, an automatic dustbin opener provides a contactless and hygienic solution.
+**From echo time to lid angle**
 
-This project presents the design and implementation of an Automatic Dustbin Opener using Arduino. The system automatically opens the dustbin lid when a person brings their hand near it. The project uses an ultrasonic sensor to detect hand movement and a servo motor to open and close the lid.
+The Arduino converts echo duration into distance. A positive reading below 15 cm opens the lid to 90° for two seconds before the servo returns to zero.
 
-This project demonstrates the practical application of embedded systems, sensors, and microcontrollers to solve real-world problems in a simple and cost-effective way.
+[Manikanta Mommileti](https://github.com/manikanta-nitw)  ·  [Project directory](https://github.com/manikanta-nitw#project-directory)
 
-OBJECTIVE:
+---
 
-To design a touchless dustbin system
-
-To improve hygiene and reduce the spread of germs
-
-To understand Arduino-based sensor and motor control
-
-To automate the opening and closing of a dustbin lid
 ## Circuit Diagram
 
 ![Automatic Dustbin Opener Circuit Diagram](Screenshot 2025-12-19 002131.png)
 
 
-COMPONENTS USED:
+## Components used
 
 Arduino UNO
 
@@ -39,17 +31,17 @@ Power Supply (USB / 9V Battery)
 
 Dustbin
 
-ULTRASONIC SENSOR (HC-SR04):
+## Ultrasonic sensor (HC-SR04)
 
 The ultrasonic sensor is used to detect the presence of a hand near the dustbin. It works by sending ultrasonic sound waves and receiving the reflected echo. The distance is calculated based on the time taken by the sound waves to return.
 
 Distance = (Time × Speed of Sound) / 2
 
-ARDUINO UNO:
+## Arduino Uno
 
 Arduino UNO is the main controller of the system. It receives distance data from the ultrasonic sensor and processes it. Based on the distance, Arduino sends control signals to the servo motor to open or close the dustbin lid.
 
-SERVO MOTOR:
+## Servo motor
 
 The servo motor is used to control the opening and closing of the dustbin lid. It rotates to a specific angle when instructed by Arduino.
 
@@ -59,7 +51,7 @@ The servo motor is used to control the opening and closing of the dustbin lid. I
 
 Servo motors are preferred because they provide accurate angle control and consume less power.
 
-WORKING PRINCIPLE:
+## Working principle
 
 The ultrasonic sensor continuously measures the distance in front of the dustbin.
 
@@ -73,7 +65,7 @@ The servo motor opens the dustbin lid.
 
 After a short delay, the lid automatically closes.
 
-CIRCUIT CONNECTIONS:
+## Circuit connections
 
 Ultrasonic Sensor Connections:
 
@@ -93,8 +85,9 @@ Brown/Black wire → GND
 
 Yellow wire → Digital Pin 6
 
-ARDUINO CODE:
+## Arduino code
 
+```cpp
 #include <Servo.h>
 
 Servo dustbinServo;
@@ -130,7 +123,9 @@ void loop() {
 }
 
 
-RESULTS:
+```
+
+## Results
 
 The automatic dustbin opener was successfully designed and tested. The dustbin lid opened automatically when a hand was placed near the sensor and closed after a few seconds.
 
@@ -144,13 +139,13 @@ Reliable opening and closing of lid
 
 Low power consumption
 
-CONCLUSION:
+## Conclusion
 
 The Automatic Dustbin Opener using Arduino was successfully implemented. The system effectively detects hand movement and opens the dustbin lid automatically, providing a hygienic and user-friendly solution. This project demonstrates the effective use of Arduino, ultrasonic sensors, and servo motors in automation.
 
 The project is suitable for homes, offices, hospitals, and public places.
 
-ADVANTAGES:
+## Advantages
 
 Touchless and hygienic operation
 
@@ -162,7 +157,7 @@ Low power consumption
 
 User-friendly
 
-LIMITATIONS:
+## Limitations
 
 Limited detection range
 
@@ -172,7 +167,7 @@ Not suitable for outdoor use without protection
 
 Mechanical wear over long-term use
 
-FUTURE SCOPE:
+## Future scope
 
 Integration with IoT for monitoring
 
@@ -184,7 +179,7 @@ Voice or sound alerts
 
 Improved sensor accuracy
 
-REFERENCES:
+## References
 
 Arduino Official Documentation
 
@@ -194,4 +189,4 @@ Servo Motor Datasheet
 
 Electronics Tutorials
 
-Embedded Systems Books# automatic-dustbin-opener
+Embedded Systems Books
