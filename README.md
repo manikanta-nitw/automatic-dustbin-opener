@@ -1,89 +1,18 @@
-![Touchless lid · Arduino Uno · HC-SR04 · SG90](./docs/portfolio-cover.svg)
+# A touchless lid in three movements
 
-# Arduino touchless bin lid
+![Arduino lid moves from zero to ninety degrees and closes after two seconds](./docs/lid-cycle.svg)
 
-**From echo time to lid angle**
+The HC-SR04 measures the echo time. An Arduino Uno calculates distance and drives the SG90 servo. The sketch accepts readings **above zero and below 15 cm**. At exactly 15 cm, the lid stays closed.
 
-The Arduino converts echo duration into distance. A positive reading below 15 cm opens the lid to 90° for two seconds before the servo returns to zero.
-
-[Manikanta Mommileti](https://github.com/manikanta-nitw)  ·  [Project directory](https://github.com/manikanta-nitw#project-directory)
-
----
+| Connection | Uno pin |
+|---|---|
+| HC-SR04 trigger | D9 |
+| HC-SR04 echo | D10 |
+| SG90 control | D6 |
 
 ## Circuit Diagram
 
 ![Automatic Dustbin Opener Circuit Diagram](./Screenshot%202025-12-19%20002131.png)
-
-
-## Components used
-
-Arduino UNO
-
-Ultrasonic Sensor (HC-SR04)
-
-Servo Motor (SG90)
-
-Breadboard
-
-Jumper Wires
-
-Power Supply (USB / 9V Battery)
-
-Dustbin
-
-## Ultrasonic sensor (HC-SR04)
-
-The ultrasonic sensor is used to detect the presence of a hand near the dustbin. It works by sending ultrasonic sound waves and receiving the reflected echo. The distance is calculated based on the time taken by the sound waves to return.
-
-Distance = (Time × Speed of Sound) / 2
-
-## Arduino Uno
-
-Arduino UNO is the main controller of the system. It receives distance data from the ultrasonic sensor and processes it. Based on the distance, Arduino sends control signals to the servo motor to open or close the dustbin lid.
-
-## Servo motor
-
-The servo motor is used to control the opening and closing of the dustbin lid. It rotates to a specific angle when instructed by Arduino.
-
-0 degrees: Lid Closed
-
-90 degrees: Lid Open
-
-Servo motors are preferred because they provide accurate angle control and consume less power.
-
-## Working principle
-
-The ultrasonic sensor continuously measures the distance in front of the dustbin.
-
-When a hand comes close to the sensor (within 10–15 cm), the sensor detects it.
-
-The Arduino processes the distance value.
-
-If the distance is less than the preset limit, Arduino sends a signal to the servo motor.
-
-The servo motor opens the dustbin lid.
-
-After a short delay, the lid automatically closes.
-
-## Circuit connections
-
-Ultrasonic Sensor Connections:
-
-VCC → 5V
-
-GND → GND
-
-TRIG → Digital Pin 9
-
-ECHO → Digital Pin 10
-
-Servo Motor Connections:
-
-Red wire → 5V
-
-Brown/Black wire → GND
-
-Yellow wire → Digital Pin 6
 
 ## Arduino code
 
@@ -122,62 +51,53 @@ void loop() {
   }
 }
 
-
 ```
 
-## Results
+**A useful edge case** · After the two-second delay the sketch closes the lid, then takes another measurement. Holding an object in range can start a second cycle.
 
-The automatic dustbin opener was successfully designed and tested. The dustbin lid opened automatically when a hand was placed near the sensor and closed after a few seconds.
+<details><summary>Parts and wiring</summary>
 
-Observed behavior:
+## Components used
 
-Accurate hand detection
+Arduino UNO
 
-Smooth servo motor operation
+Ultrasonic Sensor (HC-SR04)
 
-Reliable opening and closing of lid
+Servo Motor (SG90)
 
-Low power consumption
+Breadboard
 
-## Conclusion
+Jumper Wires
 
-The Automatic Dustbin Opener using Arduino was successfully implemented. The system effectively detects hand movement and opens the dustbin lid automatically, providing a hygienic and user-friendly solution. This project demonstrates the effective use of Arduino, ultrasonic sensors, and servo motors in automation.
+Power Supply (USB / 9V Battery)
 
-The project is suitable for homes, offices, hospitals, and public places.
+Dustbin
 
-## Advantages
+## Circuit connections
 
-Touchless and hygienic operation
+Ultrasonic Sensor Connections:
 
-Simple and low-cost design
+VCC → 5V
 
-Easy to construct and modify
+GND → GND
 
-Low power consumption
+TRIG → Digital Pin 9
 
-User-friendly
+ECHO → Digital Pin 10
 
-## Limitations
+Servo Motor Connections:
 
-Limited detection range
+Red wire → 5V
 
-Requires stable power supply
+Brown/Black wire → GND
 
-Not suitable for outdoor use without protection
+Yellow wire → Digital Pin 6
 
-Mechanical wear over long-term use
+</details>
 
-## Future scope
+## Prototype observations
 
-Integration with IoT for monitoring
-
-Solar-powered operation
-
-Waste level indication
-
-Voice or sound alerts
-
-Improved sensor accuracy
+The sensor triggered the lid without contact. The mechanism needs a stable supply and protection from outdoor conditions. Repeated operation also introduces hinge and servo wear.
 
 ## References
 
@@ -190,3 +110,7 @@ Servo Motor Datasheet
 Electronics Tutorials
 
 Embedded Systems Books
+
+---
+
+[Manikanta Mommileti](https://github.com/manikanta-nitw) · [Project directory](https://github.com/manikanta-nitw#project-directory)
