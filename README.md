@@ -12,7 +12,7 @@ The Arduino converts echo duration into distance. A positive reading below 15 cm
 
 ## Circuit Diagram
 
-![Automatic Dustbin Opener Circuit Diagram](Screenshot 2025-12-19 002131.png)
+![Automatic Dustbin Opener Circuit Diagram](./Screenshot%202025-12-19%20002131.png)
 
 
 ## Components used
